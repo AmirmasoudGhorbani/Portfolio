@@ -13,7 +13,7 @@ Personal portfolio website for **Amir Ghorbani**, a software and data developer 
 A single-page portfolio built with vanilla HTML, CSS and JavaScript, with no build step.
 
 - **Relit statue portrait:** a WebGL shader relights the hero portrait from a pre-baked normal/depth map. The light follows the cursor, the gold dust catches metallic glints, and a warm rim light ties the head into the scene.
-- **Persian design details:** a Shamseh (sun medallion) behind the portrait, *lachak* corner pieces on the cards, and the tomb of Cyrus at Pasargadae in the footer.
+- **Persian design details:** a Shamseh (sun medallion) behind the portrait and the tomb of Cyrus at Pasargadae in the footer.
 - **Name in Old Persian cuneiform:** the hero name scrambles between English and cuneiform (a-mi-i-ra · gu-u-ra-ba-a-na-i). Screen readers always get the English name.
 - **Atmosphere:** WebGL neural-noise background, 3D particle network, rising embers and scroll-driven reveals.
 - **Contact form:** terminal-styled, delivered through [Web3Forms](https://web3forms.com).
@@ -42,7 +42,7 @@ A single-page portfolio built with vanilla HTML, CSS and JavaScript, with no bui
 Checked against the pre-launch checklist from my [WebDev-Handbook](https://github.com/AmirmasoudGhorbani/WebDev-Handbook):
 
 - **Accessibility:** no axe violations on desktop or mobile, a skip link, sufficient contrast, and support for reduced motion.
-- **Performance:** project images are served as responsive WebP (400w to 1600w) with PNG fallbacks, fetched in the background after page load and faded in when ready.
+- **Performance:** no build step or framework, self-hosted subset fonts, and a lighter portrait without the relighting shader on phones.
 - **SEO:** canonical URL, Open Graph and Twitter cards with a 1200×630 share image, Person structured data, `robots.txt`, `sitemap.xml` and a custom `404.html`.
 
 ## Repository Structure

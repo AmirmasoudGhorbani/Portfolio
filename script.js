@@ -41,12 +41,8 @@
     initReveal();
     initDecode();
     initGlowCards();
-    initStagger(document.getElementById("work-grid"), "[data-card]", 90);
-    initStagger(document.getElementById("more-grid"), "[data-card]", 70);
-    initProjectFilter();
     initStagger(document.getElementById("tech-wrap"), "[data-tech]", 45);
     initContactForm();
-    initProjectImages();
     // On phones the portrait sits at 30% opacity behind the text, where relighting
     // cannot be seen, so skip its shader and the 376 KB normal map.
     const phone = window.matchMedia("(max-width: 760px)").matches;
@@ -56,49 +52,6 @@
       if (!perfOff.has("noise")) initNeuralNoise();
       if (!perfOff.has("embers")) initEmbers();
     }
-  }
-
-  /* ---------- Project filter tabs ---------- */
-  function initProjectFilter() {
-    const buttons = Array.from(document.querySelectorAll(".work-filter"));
-    if (!buttons.length) return;
-    const items = Array.from(document.querySelectorAll("[data-cats]"));
-    const featured = document.getElementById("work-grid");
-    const more = document.getElementById("more-grid");
-    const moreHead = document.querySelector(".more-head");
-    const status = document.getElementById("work-filter-status");
-    const apply = (filter) => {
-      let shown = 0;
-      items.forEach((el) => {
-        const match = filter === "all" || el.dataset.cats.split(" ").includes(filter);
-        el.hidden = !match;
-        if (match) { shown++; el.style.opacity = ""; el.style.transform = ""; }
-      });
-      const anyIn = (wrap) => wrap && Array.from(wrap.querySelectorAll("[data-cats]")).some((el) => !el.hidden);
-      if (featured) featured.hidden = !anyIn(featured);
-      if (more) more.hidden = !anyIn(more);
-      if (moreHead) moreHead.hidden = !anyIn(more) || !anyIn(featured);
-      if (status) status.textContent = "Showing " + shown + " project" + (shown === 1 ? "" : "s");
-    };
-    buttons.forEach((b) => b.addEventListener("click", () => {
-      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      apply(b.dataset.filter);
-    }));
-  }
-
-  /* ---------- Project images: fade in when ready, fetch early ---------- */
-  function initProjectImages() {
-    const imgs = Array.from(document.querySelectorAll(".card-media img"));
-    imgs.forEach((img) => {
-      if (img.complete && img.naturalWidth) return;
-      const media = img.closest(".card-media");
-      media.classList.add("img-pending");
-      const done = () => media.classList.remove("img-pending");
-      img.addEventListener("load", done, { once: true });
-      img.addEventListener("error", done, { once: true });
-    });
-    // Keep native lazy loading so off-screen project images do not
-    // compete with the initial page content for bandwidth.
   }
 
   /* ---------- Preview-sandbox asset token (no-op in production) ---------- */
@@ -270,7 +223,7 @@
     jobs.forEach((job) => io.observe(job.p));
   }
 
-  /* ---------- Cursor glow on cards + tech pills (eased, local coords) ---------- */
+  /* ---------- Cursor glow on tech pills (eased, local coords) ---------- */
   function initGlowCards() {
     // Touch devices have no cursor hover: avoid a continuous layout-reading loop.
     if (reduced || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -315,21 +268,12 @@
     window.addEventListener("scroll", wake, { passive: true });
   }
 
-  /* ---------- Stagger reveal for a grid of items + image hover zoom ---------- */
+  /* ---------- Stagger reveal for a group of items ---------- */
   function initStagger(wrap, selector, step) {
     if (!wrap) return;
     const els = Array.from(wrap.querySelectorAll(selector));
     if (!els.length) return;
 
-    // image zoom on hover for work cards
-    if (!reduced) {
-      els.forEach((card) => {
-        const img = card.querySelector(".card-media img");
-        if (!img) return;
-        card.addEventListener("pointerenter", () => { img.style.transform = "scale(1.06)"; });
-        card.addEventListener("pointerleave", () => { img.style.transform = "scale(1)"; });
-      });
-    }
     if (reduced || !("IntersectionObserver" in window)) return;
 
     els.forEach((p) => { p.style.opacity = "0"; p.style.transform = "translateY(16px) scale(0.97)"; });

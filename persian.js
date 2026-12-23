@@ -1,7 +1,6 @@
 /* =================================================================
    Persian motifs: Shamseh medallion behind the portrait, the hero name
-   in Old Persian cuneiform, lachak card frames and the tomb of Cyrus in
-   the footer.
+   in Old Persian cuneiform and the tomb of Cyrus in the footer.
    ================================================================= */
 (function () {
   "use strict";
@@ -152,41 +151,6 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---------- Lachak: carpet corner-piece (a quarter medallion) for card frames ---------- */
-  function lachakSVG() {
-    const s = [], C = (r, a) => pt(r, a);
-    // scalloped quarter-medallion edge: ogee lobes between r 30 and 40
-    let edge = "M40,0";
-    const lobes = 5;
-    for (let i = 0; i < lobes; i++) {
-      const a0 = i / lobes * Math.PI / 2, a1 = (i + 1) / lobes * Math.PI / 2, am = (a0 + a1) / 2;
-      edge += " Q" + C(46, a0 + (a1 - a0) * .2) + " " + C(43, am) + " Q" + C(46, a1 - (a1 - a0) * .2) + " " + C(40, a1);
-    }
-    s.push('<path d="' + edge + ' L0,0Z" class="lk-fill"/>');
-    s.push('<path d="' + edge + '" class="lk-line"/>');
-    // inner arc, quarter eight-pointed star and a central palmette
-    s.push('<path d="M30,0 A30,30 0 0 1 0,30" class="lk-line lk-thin"/>');
-    let star = "";
-    for (let i = 0; i <= 4; i++) star += (i ? "L" : "M") + C(i % 2 ? 13 : 22, i / 4 * Math.PI / 2);
-    s.push('<path d="' + star + 'L0,0Z" class="lk-line"/>');
-    s.push('<path d="M' + C(22, Math.PI / 4) + ' Q' + C(29, Math.PI / 4 - .16) + ' ' + C(35, Math.PI / 4) + ' Q' + C(29, Math.PI / 4 + .16) + ' ' + C(22, Math.PI / 4) + 'Z" class="lk-dot"/>');
-    // islimi tendrils running out along both rules
-    s.push('<path d="M44,3 C52,3 56,8 54,12 C52,15 47,13 49,10" class="lk-line lk-thin"/><path d="M3,44 C3,52 8,56 12,54 C15,52 13,47 10,49" class="lk-line lk-thin"/>');
-    s.push('<circle cx="60" cy="3" r="1.4" class="lk-dot"/><circle cx="3" cy="60" r="1.4" class="lk-dot"/>');
-    return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' + s.join("") + "</svg>";
-  }
-
-  function frameCards() {
-    const svg = lachakSVG();
-    document.querySelectorAll(".work-card, .service-card").forEach((card) => {
-      const f = document.createElement("span");
-      f.className = "persian-frame";
-      f.setAttribute("aria-hidden", "true");
-      f.innerHTML = ["tl", "tr", "bl", "br"].map((k) => '<span class="lk lk-' + k + '">' + svg + "</span>").join("");
-      card.appendChild(f);
-    });
-  }
-
   function build() {
     const frame = document.querySelector(".hero-portrait-frame");
     if (frame) {
@@ -202,7 +166,6 @@
       ? Promise.all([document.fonts.ready, document.fonts.load('16px "Noto Sans Old Persian"', "\u{103A0}\u{103B7}\u{103A1}\u{103BC}\u{103D0}\u{103A6}\u{103A2}\u{103B2}\u{103B4}")]).catch(() => null)
       : Promise.resolve();
     fontsReady.then(nameLoop);
-    frameCards();
     const top = document.querySelector(".footer-top");
     if (top) {
       const t = document.createElement("figure");

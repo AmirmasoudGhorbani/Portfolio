@@ -198,164 +198,66 @@
         <p class="work-head-lead">Recent work across software, data pipelines and machine learning.</p>
       </div>
 
-      <div class="work-filters" role="group" aria-label="Filter projects" data-reveal>
-        <button type="button" class="work-filter" data-filter="all" aria-pressed="true">All <span class="wf-count">8</span></button>
-        <button type="button" class="work-filter" data-filter="data" aria-pressed="false">Data &amp; ML <span class="wf-count">5</span></button>
-        <button type="button" class="work-filter" data-filter="software" aria-pressed="false">Software <span class="wf-count">4</span></button>
-        <button type="button" class="work-filter" data-filter="client" aria-pressed="false">Client work <span class="wf-count">2</span></button>
-      </div>
-      <p class="sr-only" id="work-filter-status" aria-live="polite"></p>
-
-      <div class="work-grid" id="work-grid" data-reveal>
-        <!-- Strawberry -->
-        <article class="card work-card span-1" data-cats="data" data-card data-glow>
-          <div class="card-media">
-            <picture><source type="image/webp" srcset="images/strawberry-detection-800.webp 800w, images/strawberry-detection-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 560px"><img src="images/strawberry-detection.png" alt="AI Strawberry Disease Detection" width="1600" height="900" loading="lazy" decoding="async"></picture>
-            <span class="card-glow" aria-hidden="true"></span>
-          </div>
-          <div class="card-body">
-            <p class="card-eyebrow">Master's thesis · Machine learning</p>
-            <h3 class="card-title">AI Strawberry Disease Detection</h3>
-            <p class="card-desc">A hybrid YOLOv9 + DETR model that flags strawberry disease and ripeness with about 90% accuracy across 9,000+ images. I owned the full pipeline, from data preparation to evaluation.</p>
-            <ul class="tag-list">
-              <li class="tag">Python</li><li class="tag">PyTorch</li><li class="tag">YOLOv9</li><li class="tag">DETR</li>
-            </ul>
-            <div class="card-links">
-              <a href="https://github.com/AmirmasoudGhorbani/hybrid-yolov9-detr-strawberry-disease" target="_blank" rel="noreferrer" class="card-link">GitHub <span aria-hidden="true" class="arrow">&#8599;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Electricity -->
-        <article class="card work-card span-1" data-cats="data" data-card data-glow>
-          <div class="card-media">
-            <picture><source type="image/webp" srcset="images/nz-electricity-800.webp 800w, images/nz-electricity-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 560px"><img src="images/nz-electricity.png" alt="NZ Electricity Lakehouse: Databricks dashboard of 30 years of wholesale prices" width="1600" height="900" loading="lazy" decoding="async"></picture>
-            <span class="card-glow" aria-hidden="true"></span>
-          </div>
-          <div class="card-body">
-            <p class="card-eyebrow">Data engineering · Databricks</p>
-            <h3 class="card-title">NZ Electricity Lakehouse</h3>
-            <p class="card-desc">128 million half-hourly wholesale prices since 1996 in a bronze → silver → gold Databricks lakehouse, with incremental loading, data-quality rules, an automated job and a dashboard. When the hydro lakes run low, power costs three times as much.</p>
-            <ul class="tag-list">
-              <li class="tag">Databricks</li><li class="tag">PySpark</li><li class="tag">Delta Lake</li><li class="tag">SQL</li>
-            </ul>
-            <div class="card-links">
-              <a href="./nz-electricity/" class="card-link">Case study <span aria-hidden="true" class="arrow">&#8599;</span></a>
-              <a href="https://github.com/AmirmasoudGhorbani/nz-electricity-lakehouse" target="_blank" rel="noreferrer" class="card-link">GitHub <span aria-hidden="true" class="arrow">&#8599;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Earthquakes -->
-        <article class="card work-card span-1" data-cats="data" data-card data-glow>
-          <div class="card-media">
-            <picture><source type="image/webp" srcset="images/nz-earthquakes-800.webp 800w, images/nz-earthquakes-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 560px"><img src="images/nz-earthquakes.png" alt="NZ Earthquakes dashboard: map of quakes since 2000 and a depth cross-section of the North Island" width="1600" height="900" loading="lazy" decoding="async"></picture>
-            <span class="card-glow" aria-hidden="true"></span>
-          </div>
-          <div class="card-body">
-            <p class="card-eyebrow">Data engineering · Live data</p>
-            <h3 class="card-title">NZ Earthquake Analysis</h3>
-            <p class="card-desc">175,000 GeoNet quakes modelled in SQL and Python, with a live API feed. Three in four are aftershocks, and a 2012 change in how magnitudes were measured would fake a calmer New Zealand.</p>
-            <ul class="tag-list">
-              <li class="tag">SQL</li><li class="tag">Python</li><li class="tag">SciPy</li><li class="tag">REST APIs</li>
-            </ul>
-            <div class="card-links">
-              <a href="./nz-earthquakes/dashboard/" class="card-link">Live Dashboard <span aria-hidden="true" class="arrow">&#8599;</span></a>
-              <a href="https://github.com/AmirmasoudGhorbani/Portfolio/tree/main/nz-earthquakes" target="_blank" rel="noreferrer" class="card-link">Code &amp; notebook <span aria-hidden="true" class="arrow">&#8599;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Rental -->
-        <article class="card work-card span-1" data-cats="data" data-card data-glow>
-          <div class="card-media">
-            <picture><source type="image/webp" srcset="images/nz-rental-market-800.webp 800w, images/nz-rental-market-1600.webp 1600w" sizes="(max-width: 980px) 100vw, 560px"><img src="images/nz-rental-market.png" alt="Line chart of median weekly rent since 1993 for New Zealand, Auckland, Wellington and Southland" width="1600" height="900" loading="lazy" decoding="async"></picture>
-            <span class="card-glow" aria-hidden="true"></span>
-          </div>
-          <div class="card-body">
-            <p class="card-eyebrow">Data analysis · Public data</p>
-            <h3 class="card-title">NZ Rental Market Analysis</h3>
-            <p class="card-desc">33 years of MBIE rental bond data modelled in SQL. Rents have stalled and, after inflation, sit 8% below their 2022 peak. I tested a supply hypothesis and rejected it.</p>
-            <ul class="tag-list">
-              <li class="tag">SQL</li><li class="tag">DuckDB</li><li class="tag">Python</li><li class="tag">pandas</li>
-            </ul>
-            <div class="card-links">
-              <a href="./nz-rental-market/dashboard/" class="card-link">Live Dashboard <span aria-hidden="true" class="arrow">&#8599;</span></a>
-              <a href="https://github.com/AmirmasoudGhorbani/Portfolio/tree/main/nz-rental-market" target="_blank" rel="noreferrer" class="card-link">Code &amp; notebook <span aria-hidden="true" class="arrow">&#8599;</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="more-head" data-reveal>
-        <h3 class="more-heading">More projects</h3>
-        <span class="more-line" aria-hidden="true"></span>
-      </div>
-      <div class="more-grid" id="more-grid" data-reveal>
-        <!-- Architecture -->
-        <article class="more-card" data-cats="software" data-card>
-          <div class="card-media more-thumb">
-            <picture><source type="image/webp" srcset="images/system-architecture-400.webp 400w, images/system-architecture-800.webp 800w" sizes="(max-width: 520px) 96px, 170px"><img src="images/system-architecture.png" alt="Scalable Rental Platform Architecture diagram" width="1600" height="900" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="more-body">
-            <p class="card-eyebrow">Cloud · AWS · Terraform</p>
-            <h4 class="more-title">Scalable Rental Platform Architecture</h4>
-            <p class="more-desc">An AWS architecture for a rental marketplace, with microservices, queues and search, built to scale under load.</p>
-            <div class="more-links">
-              <a href="./rental-platform-architecture/architecture/" class="more-link">Live demo <span aria-hidden="true" class="arrow">&#8599;</span></a>
-              <a href="https://github.com/AmirmasoudGhorbani/rental-platform-architecture" target="_blank" rel="noreferrer" class="more-link">GitHub <span aria-hidden="true" class="arrow">&#8599;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- IoT -->
-        <article class="more-card" data-cats="data software" data-card>
-          <div class="card-media more-thumb">
-            <picture><source type="image/webp" srcset="images/iot-weather-dashboard-400.webp 400w, images/iot-weather-dashboard-800.webp 800w" sizes="(max-width: 520px) 96px, 170px"><img src="images/iot-weather-dashboard.png" alt="IoT Weather Monitoring Dashboard" width="1600" height="900" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="more-body">
-            <p class="card-eyebrow">IoT · MQTT · Node-RED</p>
-            <h4 class="more-title">IoT Weather Monitoring Dashboard</h4>
-            <p class="more-desc">Raspberry Pi sensors streaming into a live dashboard. I built the hardware, the pipeline and the UI.</p>
-            <div class="more-links">
-              <a href="./iot-weather-station/dashboard/" class="more-link">Live demo <span aria-hidden="true" class="arrow">&#8599;</span></a>
-              <a href="https://github.com/AmirmasoudGhorbani/iot-weather-station" target="_blank" rel="noreferrer" class="more-link">GitHub <span aria-hidden="true" class="arrow">&#8599;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Kebab Station -->
-        <article class="more-card" data-cats="software client" data-card>
-          <div class="card-media more-thumb">
-            <picture><source type="image/webp" srcset="images/kebab-station-400.webp 400w, images/kebab-station-800.webp 800w" sizes="(max-width: 520px) 96px, 170px"><img src="images/kebab-station.png" alt="Kebab Station Kumeu website" width="1600" height="900" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="more-body">
-            <p class="card-eyebrow">Client · Restaurant website</p>
-            <h4 class="more-title">Kebab Station Kumeu</h4>
-            <p class="more-desc">The live site for a Kumeu takeaway, with the menu, reviews and an interactive kebab builder.</p>
-            <div class="more-links">
-              <a href="https://kebabstationkumeu.com/" target="_blank" rel="noreferrer" class="more-link">Live site <span aria-hidden="true" class="arrow">&#8599;</span></a>
-              <a href="https://github.com/AmirmasoudGhorbani/Takeaway-food-business" target="_blank" rel="noreferrer" class="more-link">GitHub <span aria-hidden="true" class="arrow">&#8599;</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- TV Signal -->
-        <article class="more-card" data-cats="software client" data-card>
-          <div class="card-media more-thumb">
-            <picture><source type="image/webp" srcset="images/tv-signal-website-400.webp 400w, images/tv-signal-website-800.webp 800w" sizes="(max-width: 520px) 96px, 170px"><img src="images/tv-signal-website.png" alt="TV Signal Solutions website" width="1570" height="905" loading="lazy" decoding="async"></picture>
-          </div>
-          <div class="more-body">
-            <p class="card-eyebrow">Client · Frontend</p>
-            <h4 class="more-title">TV Signal Solutions Website</h4>
-            <p class="more-desc">A fast, responsive marketing site for an Auckland installation business.</p>
-            <div class="more-links">
-              <a href="https://signal-solution-website.vercel.app" target="_blank" rel="noreferrer" class="more-link">Live site <span aria-hidden="true" class="arrow">&#8599;</span></a>
-              <a href="https://github.com/AmirmasoudGhorbani/Signal-Solution-Website" target="_blank" rel="noreferrer" class="more-link">GitHub <span aria-hidden="true" class="arrow">&#8599;</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
+      <table class="pt" data-reveal>
+        <thead>
+          <tr><th scope="col">Area</th>
+            <th scope="col">Project</th>
+            <th scope="col">Skills</th>
+            <th scope="col">Links</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="rowgroup" rowspan="3" class="pt-cat">Data engineering</th>
+            <th scope="row" class="pt-main"><span class="pt-name">NZ Electricity Lakehouse</span><span class="pt-desc">Pipeline for 128M power prices</span></th>
+            <td class="pt-skills">Databricks, PySpark, SQL</td>
+            <td class="pt-links"><a href="./nz-electricity/" aria-label="NZ Electricity Lakehouse: Case study">Case study <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/AmirmasoudGhorbani/nz-electricity-lakehouse" target="_blank" rel="noreferrer" aria-label="NZ Electricity Lakehouse: GitHub" class="is-quiet">GitHub <span aria-hidden="true">&#8599;</span></a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="pt-main"><span class="pt-name">NZ Earthquake Analysis</span><span class="pt-desc">175,000 quakes with a live feed</span></th>
+            <td class="pt-skills">SQL, Python, SciPy</td>
+            <td class="pt-links"><a href="./nz-earthquakes/dashboard/" aria-label="NZ Earthquake Analysis: live site">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/AmirmasoudGhorbani/Portfolio/tree/main/nz-earthquakes" target="_blank" rel="noreferrer" aria-label="NZ Earthquake Analysis: GitHub" class="is-quiet">GitHub <span aria-hidden="true">&#8599;</span></a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="pt-main"><span class="pt-name">NZ Rental Market</span><span class="pt-desc">33 years of inflation-adjusted rents</span></th>
+            <td class="pt-skills">SQL, DuckDB, pandas</td>
+            <td class="pt-links"><a href="./nz-rental-market/dashboard/" aria-label="NZ Rental Market: live site">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/AmirmasoudGhorbani/Portfolio/tree/main/nz-rental-market" target="_blank" rel="noreferrer" aria-label="NZ Rental Market: GitHub" class="is-quiet">GitHub <span aria-hidden="true">&#8599;</span></a></td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <th scope="rowgroup" class="pt-cat">Machine learning</th>
+            <th scope="row" class="pt-main"><span class="pt-name">Strawberry Disease Detection</span><span class="pt-desc">Thesis model, about 90% accurate</span></th>
+            <td class="pt-skills">PyTorch, YOLOv9, DETR</td>
+            <td class="pt-links"><a href="https://github.com/AmirmasoudGhorbani/hybrid-yolov9-detr-strawberry-disease" target="_blank" rel="noreferrer" aria-label="Strawberry Disease Detection: GitHub" class="is-quiet">GitHub <span aria-hidden="true">&#8599;</span></a></td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <th scope="rowgroup" rowspan="2" class="pt-cat">Cloud and IoT</th>
+            <th scope="row" class="pt-main"><span class="pt-name">Scalable Rental Platform</span><span class="pt-desc">Interactive architecture diagram</span></th>
+            <td class="pt-skills">AWS, Terraform</td>
+            <td class="pt-links"><a href="./rental-platform-architecture/architecture/" aria-label="Scalable Rental Platform: live site">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/AmirmasoudGhorbani/rental-platform-architecture" target="_blank" rel="noreferrer" aria-label="Scalable Rental Platform: GitHub" class="is-quiet">GitHub <span aria-hidden="true">&#8599;</span></a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="pt-main"><span class="pt-name">IoT Weather Monitoring</span><span class="pt-desc">Sensors, pipeline and dashboard</span></th>
+            <td class="pt-skills">Python, MQTT, Node-RED</td>
+            <td class="pt-links"><a href="./iot-weather-station/dashboard/" aria-label="IoT Weather Monitoring: live site">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/AmirmasoudGhorbani/iot-weather-station" target="_blank" rel="noreferrer" aria-label="IoT Weather Monitoring: GitHub" class="is-quiet">GitHub <span aria-hidden="true">&#8599;</span></a></td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <th scope="rowgroup" rowspan="2" class="pt-cat">Client websites</th>
+            <th scope="row" class="pt-main"><span class="pt-name">Kebab Station Kumeu</span><span class="pt-desc">Takeaway site with a kebab builder</span></th>
+            <td class="pt-skills">Frontend</td>
+            <td class="pt-links"><a href="https://kebabstationkumeu.com/" target="_blank" rel="noreferrer" aria-label="Kebab Station Kumeu: live site">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/AmirmasoudGhorbani/Takeaway-food-business" target="_blank" rel="noreferrer" aria-label="Kebab Station Kumeu: GitHub" class="is-quiet">GitHub <span aria-hidden="true">&#8599;</span></a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="pt-main"><span class="pt-name">TV Signal Solutions</span><span class="pt-desc">Site for an installation business</span></th>
+            <td class="pt-skills">Frontend</td>
+            <td class="pt-links"><a href="https://signal-solution-website.vercel.app" target="_blank" rel="noreferrer" aria-label="TV Signal Solutions: live site">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/AmirmasoudGhorbani/Signal-Solution-Website" target="_blank" rel="noreferrer" aria-label="TV Signal Solutions: GitHub" class="is-quiet">GitHub <span aria-hidden="true">&#8599;</span></a></td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <!-- ===================== WHAT I DO ===================== -->
@@ -365,19 +267,16 @@
           <p class="eyebrow"><span class="eyebrow-num">02</span><span class="eyebrow-line"></span>What I Do</p>
           <h2 class="section-title">What I do</h2>
         </div>
-        <div class="services-grid" data-reveal>
-          <div class="card service-card">
-            <div class="service-num">01</div>
+        <div class="service-list" data-reveal>
+          <div class="service">
             <h3 class="service-title">Software Engineering</h3>
             <p class="service-desc">Responsive React and Next.js frontends backed by Node.js services and AWS, built from reusable components with performance and accessibility in from the start.</p>
           </div>
-          <div class="card service-card">
-            <div class="service-num">02</div>
+          <div class="service">
             <h3 class="service-title">Data Pipelines &amp; Analytics</h3>
             <p class="service-desc">Collecting, storing and moving data, from live sensor streams over MQTT and Node-RED to SQL databases, then turning it into dashboards people can read at a glance.</p>
           </div>
-          <div class="card service-card">
-            <div class="service-num">03</div>
+          <div class="service">
             <h3 class="service-title">Machine Learning &amp; Computer Vision</h3>
             <p class="service-desc">End-to-end ML in Python and PyTorch: preparing datasets, training and evaluating models. My thesis combined YOLOv9 and DETR to reach about 90% accuracy on 9,000+ images.</p>
           </div>
@@ -397,12 +296,12 @@
         </div>
       </div>
 
-      <div class="fact-list" data-reveal>
-        <div class="fact"><span class="fact-bullet" aria-hidden="true"></span><div><p class="fact-label">Based in</p><p class="fact-value">Auckland, New Zealand</p></div></div>
-        <div class="fact"><span class="fact-bullet" aria-hidden="true"></span><div><p class="fact-label">Education</p><p class="fact-value">Master of Computing</p></div></div>
-        <div class="fact"><span class="fact-bullet" aria-hidden="true"></span><div><p class="fact-label">Focus</p><p class="fact-value">Software, data &amp; machine learning</p></div></div>
-        <div class="fact"><span class="fact-bullet" aria-hidden="true"></span><div><p class="fact-label">Status</p><p class="fact-value">Open to software &amp; data roles</p></div></div>
-      </div>
+      <dl class="fact-list" data-reveal>
+        <div class="fact"><dt>Based in</dt><dd>Auckland, New Zealand</dd></div>
+        <div class="fact"><dt>Education</dt><dd>Master of Computing</dd></div>
+        <div class="fact"><dt>Focus</dt><dd>Software, data &amp; machine learning</dd></div>
+        <div class="fact"><dt>Status</dt><dd>Open to software &amp; data roles</dd></div>
+      </dl>
     </section>
 
     <!-- ===================== TECH STACK ===================== -->
