@@ -7,13 +7,23 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZFSCL59G5"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
   gtag('config', 'G-0ZFSCL59G5');
+
+  // Fetched once the page has finished loading, so it never competes with it.
+  // Everything queued above is sent as soon as it arrives.
+  addEventListener('load', function () {
+    setTimeout(function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0ZFSCL59G5';
+      document.head.appendChild(s);
+    }, 1000);
+  });
 </script>
 <title>Amir Ghorbani | Software &amp; Data Developer in Auckland</title>
 <meta name="description" content="Auckland-based software and data developer with a Master of Computing. Explore projects in software engineering, React, Python, SQL, AI and data engineering.">
@@ -134,7 +144,7 @@
     <section class="hero">
       <div class="hero-portrait" aria-hidden="true">
         <div class="hero-portrait-frame">
-          <picture><source type="image/webp" srcset="images/portrait-statue.webp"><img id="hero-portrait-img" src="images/portrait-statue-opt.png" alt="" width="659" height="1170" fetchpriority="high" decoding="async"></picture>
+          <picture><source type="image/webp" media="(max-width: 760px)" srcset="images/portrait-statue-phone.webp"><source type="image/webp" srcset="images/portrait-statue.webp"><img id="hero-portrait-img" src="images/portrait-statue-opt.png" alt="" width="659" height="1170" fetchpriority="high" decoding="async"></picture>
         </div>
       </div>
 

@@ -109,7 +109,12 @@ main { position: relative; z-index: 1; }
 @keyframes ag-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
 @keyframes ag-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
+@keyframes ag-lift { from { transform: translateY(24px); } to { transform: translateY(0); } }
+
 [data-hero] { animation: ag-rise .85s var(--ease) both; }
+/* The headline is the largest thing on screen, so it slides in without fading:
+   starting it transparent held back the page's main content by most of a second. */
+.hero-title[data-hero] { animation-name: ag-lift; }
 [data-hero]:nth-of-type(1) { animation-delay: .05s; }
 
 .hero-content > [data-hero]:nth-child(1) { animation-delay: .05s; }

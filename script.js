@@ -47,7 +47,10 @@
     initStagger(document.getElementById("tech-wrap"), "[data-tech]", 45);
     initContactForm();
     initProjectImages();
-    if (!perfOff.has("portrait")) initPortraitLight();
+    // On phones the portrait sits at 30% opacity behind the text, where relighting
+    // cannot be seen, so skip its shader and the 376 KB normal map.
+    const phone = window.matchMedia("(max-width: 760px)").matches;
+    if (!phone && !perfOff.has("portrait")) initPortraitLight();
 
     if (!reduced) {
       if (!perfOff.has("noise")) initNeuralNoise();
@@ -271,18 +274,25 @@
   function initGlowCards() {
     // Touch devices have no cursor hover: avoid a continuous layout-reading loop.
     if (reduced || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const cards = Array.from(document.querySelectorAll("[data-glow]"));
+    const onScreen = new Set("IntersectionObserver" in window ? [] : cards);
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+      }, { rootMargin: "80px" });
+      cards.forEach((card) => io.observe(card));
+    }
     const pointer = { x: 0, y: 0, has: false };
     const state = new WeakMap();
-    window.addEventListener("pointermove", (e) => {
-      pointer.x = e.clientX; pointer.y = e.clientY; pointer.has = true;
-    }, { passive: true });
-
     const EASE = 0.22;
-    const tick = () => {
-      requestAnimationFrame(tick);
-      if (document.hidden || !pointer.has) return;
-      document.querySelectorAll("[data-glow]").forEach((card) => {
-        const r = card.getBoundingClientRect();
+    const SETTLE = 600;   // ms the easing needs to come to rest after the last move
+    let until = 0, raf = 0;
+
+    const tick = (now) => {
+      raf = now < until ? requestAnimationFrame(tick) : 0;
+      // read every box first, then write, so the browser lays out once per frame
+      const boxes = Array.from(onScreen, (card) => [card, card.getBoundingClientRect()]);
+      boxes.forEach(([card, r]) => {
         const tx = pointer.x - r.left, ty = pointer.y - r.top;
         let s = state.get(card);
         if (!s) { s = { x: tx, y: ty }; state.set(card, s); }
@@ -293,7 +303,16 @@
         card.style.setProperty("--gxp", Math.max(0, Math.min(1, s.x / Math.max(1, r.width))).toFixed(3));
       });
     };
-    requestAnimationFrame(tick);
+    const wake = () => {
+      if (!pointer.has) return;
+      until = performance.now() + SETTLE;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("pointermove", (e) => {
+      pointer.x = e.clientX; pointer.y = e.clientY; pointer.has = true;
+      wake();
+    }, { passive: true });
+    window.addEventListener("scroll", wake, { passive: true });
   }
 
   /* ---------- Stagger reveal for a grid of items + image hover zoom ---------- */
@@ -415,9 +434,9 @@
     const canvas = document.getElementById("bg-embers");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    // A phone was filling a 2x buffer here while the noise field already dropped
-    // to 1x, so this layer carried four times the pixels of the one behind it.
-    const dpr = mobileEffects ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    // The sparks are soft sprites, so a 1x buffer looks the same as 2x for a
+    // quarter of the pixels.
+    const dpr = 1;
     let W = 0, H = 0, sizedW = 0, sizedH = 0;
     const resize = () => {
       const r = canvas.getBoundingClientRect();
@@ -768,7 +787,11 @@
     const uMouse = gl.getUniformLocation(prog, "uMouse");
     const uHover = gl.getUniformLocation(prog, "uHover");
 
-    const dpr = mobileEffects ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    // The smoke is soft and drifts slowly, and its shader is by far the heaviest
+    // thing on the page. Drawing it small at 30fps and letting CSS stretch it
+    // looks the same for a small fraction of the work.
+    const dpr = 0.6;
+    const frameInterval = 1000 / 30;
     let sizedW = 0, sizedH = 0;
     const resize = () => {
       const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
@@ -803,12 +826,12 @@
     const render = (now) => {
       requestAnimationFrame(render);
       if (document.hidden) return;
-      if (effectFrameInterval && now - lastNoiseFrame < effectFrameInterval) return;
+      if (now - lastNoiseFrame < frameInterval - 2) return;
       lastNoiseFrame = now;
-      mouse.x += (mouse.tx - mouse.x) * 0.10;
-      mouse.y += (mouse.ty - mouse.y) * 0.10;
+      mouse.x += (mouse.tx - mouse.x) * 0.19;
+      mouse.y += (mouse.ty - mouse.y) * 0.19;
       const hvT = (now - mouse.last < 420) ? 1 : 0;
-      mouse.hv += (hvT - mouse.hv) * (hvT > mouse.hv ? 0.12 : 0.045);
+      mouse.hv += (hvT - mouse.hv) * (hvT > mouse.hv ? 0.23 : 0.09);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, (now - t0) / 1000);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
