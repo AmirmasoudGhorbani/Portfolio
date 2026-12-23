@@ -42,7 +42,7 @@ A single-page portfolio built with vanilla HTML, CSS and JavaScript, with no bui
 Checked against the pre-launch checklist from my [WebDev-Handbook](https://github.com/AmirmasoudGhorbani/WebDev-Handbook):
 
 - **Accessibility:** no axe violations on desktop or mobile, a skip link, sufficient contrast, and support for reduced motion.
-- **Performance:** project images are served as responsive WebP (800w / 1600w) with PNG fallbacks, fetched in the background after page load and faded in when ready.
+- **Performance:** project images are served as responsive WebP (400w to 1600w) with PNG fallbacks, fetched in the background after page load and faded in when ready.
 - **SEO:** canonical URL, Open Graph and Twitter cards with a 1200×630 share image, Person structured data, `robots.txt`, `sitemap.xml` and a custom `404.html`.
 
 ## Repository Structure
@@ -59,6 +59,7 @@ Portfolio/
 ├── CNAME
 ├── assets/
 │   └── ag-logo-*, icon-*.png           # logo and app icons
+├── fonts/                              # self-hosted web fonts (SIL OFL)
 ├── images/                             # project screenshots (WebP + PNG), portrait, share image
 ├── nz-rental-market/                   # rental data analysis: SQL model, pipeline, dashboard
 ├── nz-earthquakes/                     # earthquake analysis: SQL model, pipeline, live dashboard
