@@ -13,7 +13,7 @@ Personal portfolio website for **Amir Ghorbani**, a software and data developer 
 A single-page portfolio built with vanilla HTML, CSS and JavaScript, with no build step.
 
 - **Relit statue portrait:** a WebGL shader relights the hero portrait from a pre-baked normal/depth map. The light follows the cursor, the gold dust catches metallic glints, and a warm rim light ties the head into the scene.
-- **Persian design details:** a Shamseh (sun medallion) behind the portrait, a Kashan-style rug border under the hero, *lachak* corner pieces on the cards, and the tomb of Cyrus at Pasargadae in the footer.
+- **Persian design details:** a Shamseh (sun medallion) behind the portrait, *lachak* corner pieces on the cards, and the tomb of Cyrus at Pasargadae in the footer.
 - **Name in Old Persian cuneiform:** the hero name scrambles between English and cuneiform (a-mi-i-ra · gu-u-ra-ba-a-na-i). Screen readers always get the English name.
 - **Atmosphere:** WebGL neural-noise background, 3D particle network, rising embers and scroll-driven reveals.
 - **Contact form:** terminal-styled, delivered through [Web3Forms](https://web3forms.com).

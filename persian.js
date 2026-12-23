@@ -1,7 +1,7 @@
 /* =================================================================
    Persian motifs: Shamseh medallion behind the portrait, the hero name
-   in Old Persian cuneiform, a Kashan-style rug border, lachak card
-   frames and the tomb of Cyrus in the footer.
+   in Old Persian cuneiform, lachak card frames and the tomb of Cyrus in
+   the footer.
    ================================================================= */
 (function () {
   "use strict";
@@ -54,65 +54,6 @@
     }
     circle(24, 2); s.push('<circle r="9" class="fill"/>');
     return '<svg viewBox="-500 -500 1000 1000" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.6">' + s.join("") + "</g></svg>";
-  }
-
-  /* ---------- Carpet border strip: Kashan-style main border between guard stripes ---------- */
-  function borderTile() {
-    const RED = "#b3141f", NAVY = "#0e1020", IVORY = "#ead9a8", GOLD = "#d4a23e", BLUE = "#4d6fc2", PINK = "#df7896", TEAL = "#3f8f84";
-    const W = 140, H = 80, cy = 40;
-    const o = [];
-    // ground
-    o.push('<rect width="' + W + '" height="' + H + '" fill="' + RED + '"/>');
-    // minor guards: red ground with alternating blue / ivory four-petal flowers
-    const guard = (y) => {
-      for (let x = 7; x < W; x += 14) {
-        const c = (x / 14 | 0) % 2 ? BLUE : IVORY;
-        o.push('<g transform="translate(' + x + "," + y + ')"><path d="M0,-3.6 Q1.6,-1.6 0,0 Q-1.6,-1.6 0,-3.6ZM0,3.6 Q1.6,1.6 0,0 Q-1.6,1.6 0,3.6ZM-3.6,0 Q-1.6,1.6 0,0 Q-1.6,-1.6 -3.6,0ZM3.6,0 Q1.6,1.6 0,0 Q1.6,-1.6 3.6,0Z" fill="' + c + '"/><circle r="1" fill="' + GOLD + '"/></g>');
-      }
-    };
-    guard(7); guard(H - 7);
-    // ivory bands with a red reciprocal zigzag
-    const band = (y) => {
-      o.push('<rect y="' + y + '" width="' + W + '" height="5" fill="' + IVORY + '"/>');
-      let d = "M0," + (y + 5);
-      for (let x = 0; x <= W; x += 7) d += "L" + (x + 3.5) + "," + (y + 1) + "L" + (x + 7) + "," + (y + 5);
-      o.push('<path d="' + d + '" fill="none" stroke="' + RED + '" stroke-width="1"/>');
-    };
-    band(13); band(H - 18);
-    o.push('<path d="M0,12.5H' + W + "M0," + (H - 12.5) + "H" + W + '" stroke="' + NAVY + '" stroke-width="1"/>');
-    // main border on navy
-    o.push('<rect y="19" width="' + W + '" height="' + (H - 38) + '" fill="' + NAVY + '"/>');
-    o.push('<path d="M0,19.5H' + W + "M0," + (H - 19.5) + "H" + W + '" stroke="' + GOLD + '" stroke-width="1"/>');
-    // meandering gold vine with leaves
-    o.push('<path d="M0,' + cy + " C17,25 53,25 70," + cy + " S123,55 140," + cy + '" fill="none" stroke="' + GOLD + '" stroke-width="1.5"/>');
-    [[18, 30.5, -30], [52, 30.5, 30], [88, 49.5, 30], [122, 49.5, -30]].forEach((l) =>
-      o.push('<ellipse cx="' + l[0] + '" cy="' + l[1] + '" rx="5" ry="2" transform="rotate(' + l[2] + " " + l[0] + " " + l[1] + ')" fill="' + TEAL + '"/>'));
-    // Shah Abbasi palmette at x=35: fans of pointed petals in three layers,
-    // a pointed crown and gold side curls, rising from a gold cup
-    const fan = (r, w, n, spread, fill) => {
-      let g = "";
-      for (let k = 0; k < n; k++) {
-        const a = -Math.PI / 2 + (k / (n - 1) - .5) * spread, c = Math.cos(a), sn = Math.sin(a);
-        const tip = [r * c, r * sn], l = [w * Math.cos(a - 1.2), w * Math.sin(a - 1.2)], rr = [w * Math.cos(a + 1.2), w * Math.sin(a + 1.2)];
-        g += '<path d="M0,0 Q' + f(l[0] + tip[0] * .55) + "," + f(l[1] + tip[1] * .55) + " " + f(tip[0]) + "," + f(tip[1]) + " Q" + f(rr[0] + tip[0] * .55) + "," + f(rr[1] + tip[1] * .55) + ' 0,0Z" fill="' + fill + '" stroke="' + IVORY + '" stroke-width=".55"/>';
-      }
-      return g;
-    };
-    o.push('<g transform="translate(35,' + (cy + 6) + ')">' +
-      '<path d="M-9,-2 C-15,-4 -16,-11 -11,-12 C-8,-12 -8,-9 -10,-8M9,-2 C15,-4 16,-11 11,-12 C8,-12 8,-9 10,-8" fill="none" stroke="' + GOLD + '" stroke-width="1.2"/>' +
-      fan(17, 5.5, 5, 2.3, RED) +
-      '<path d="M0,-14 Q3,-19 0,-24 Q-3,-19 0,-14Z" fill="' + RED + '" stroke="' + IVORY + '" stroke-width=".55"/>' +
-      fan(11.5, 4, 4, 1.9, BLUE) + fan(7, 3, 3, 1.5, PINK) +
-      '<path d="M-6,0 Q0,7 6,0Z" fill="' + GOLD + '"/><circle cy="-3" r="1.8" fill="' + IVORY + '"/><circle cy="-3" r=".8" fill="' + RED + '"/></g>');
-    // rosette at x=105
-    let ros = '<g transform="translate(105,' + cy + ')">';
-    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; ros += '<circle cx="' + f(7.2 * Math.cos(a)) + '" cy="' + f(7.2 * Math.sin(a)) + '" r="3.6" fill="' + RED + '" stroke="' + IVORY + '" stroke-width=".6"/>'; }
-    ros += '<circle r="5.2" fill="' + GOLD + '"/><circle r="3.4" fill="' + BLUE + '"/><circle r="1.5" fill="' + IVORY + '"/></g>';
-    o.push(ros);
-    // small red buds on the vine between the two main flowers
-    [[70, cy, 1], [0, cy, 1], [140, cy, 1]].forEach((b) =>
-      o.push('<g transform="translate(' + b[0] + "," + b[1] + ')"><ellipse rx="2.6" ry="3.6" fill="' + RED + '" stroke="' + IVORY + '" stroke-width=".5"/><circle r="1" fill="' + GOLD + '"/></g>'));
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' + o.join("") + "</svg>";
   }
 
   /* ---------- Pasargadae: the tomb of Cyrus the Great, engraved elevation ---------- */
@@ -268,14 +209,6 @@
       t.className = "footer-tomb";
       t.innerHTML = tombSVG() + '<figcaption>Pasargadae &middot; Tomb of Cyrus</figcaption>';
       top.appendChild(t);
-    }
-    const hero = document.querySelector(".hero");
-    if (hero) {
-      const b = document.createElement("div");
-      b.className = "persian-border";
-      b.setAttribute("aria-hidden", "true");
-      b.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(borderTile()) + '")';
-      hero.after(b);
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
