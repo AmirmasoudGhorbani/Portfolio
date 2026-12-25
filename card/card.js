@@ -18,7 +18,7 @@ async function build(){
  renderer.toneMapping=T.NoToneMapping;
  const canvas=renderer.domElement;canvas.setAttribute('aria-hidden','true');
  const load=u=>new T.TextureLoader().loadAsync(u);
- const maps=await Promise.all([load('front.webp?v=foil1'),load('back.webp?v=print2')]);
+ const maps=await Promise.all([load('front.webp?v=text2'),load('back.webp?v=text2')]);
  const aniso=renderer.capabilities.getMaxAnisotropy();
  // The orange ink becomes foil: metal only where the artwork is orange.
  function foil(img){
