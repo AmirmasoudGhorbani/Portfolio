@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NZ Electricity Lakehouse · Amir Ghorbani</title>
-<meta name="description" content="A Databricks lakehouse for 30 years of New Zealand wholesale electricity prices: 128 million rows, bronze/silver/gold Delta tables, data-quality rules, an automated job and a dashboard.">
+<meta name="description" content="A Databricks lakehouse for 30 years of New Zealand electricity prices: 128 million rows, quality-checked Delta tables, an automated job and a dashboard.">
 <link rel="canonical" href="https://amirghorbani.dev/nz-electricity/">
 <meta property="og:title" content="When NZ's hydro lakes run low, power costs three times as much · Databricks lakehouse">
 <meta property="og:description" content="128 million half-hourly prices since 1996, modelled on Databricks with PySpark and Delta Lake.">
@@ -17,9 +17,9 @@
 <meta name="twitter:image" content="https://amirghorbani.dev/nz-electricity/img/og-image.jpg">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="../assets/ag-logo-112.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <style>
   .fig { margin: 0; }
@@ -56,6 +56,54 @@
   .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .stack span { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); font: 12px var(--font-mono); color: var(--text-dim); }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "When New Zealand's hydro lakes run low, power costs three times as much",
+      "description": "A Databricks lakehouse for 30 years of New Zealand electricity prices: 128 million rows, quality-checked Delta tables, an automated job and a dashboard.",
+      "url": "https://amirghorbani.dev/nz-electricity/",
+      "mainEntityOfPage": "https://amirghorbani.dev/nz-electricity/",
+      "image": "https://amirghorbani.dev/nz-electricity/img/og-image.jpg",
+      "datePublished": "2026-10-04",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "about": [
+        "New Zealand electricity prices",
+        "Databricks",
+        "PySpark",
+        "Delta Lake",
+        "Data engineering"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://amirghorbani.dev/#person",
+        "name": "Amir Ghorbani",
+        "url": "https://amirghorbani.dev/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Amir Ghorbani",
+          "item": "https://amirghorbani.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NZ Electricity Lakehouse",
+          "item": "https://amirghorbani.dev/nz-electricity/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

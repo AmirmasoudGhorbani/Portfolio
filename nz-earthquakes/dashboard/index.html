@@ -17,12 +17,60 @@
 <meta name="twitter:image" content="https://amirghorbani.dev/nz-earthquakes/dashboard/og-image.jpg">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="../../assets/ag-logo-112.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.geonet.org.nz">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="quakes.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Three in four New Zealand earthquakes are aftershocks",
+      "description": "26 years of GeoNet earthquake data, modelled in SQL and Python: where New Zealand's quakes strike, how often, how aftershocks fade, and a live feed.",
+      "url": "https://amirghorbani.dev/nz-earthquakes/dashboard/",
+      "mainEntityOfPage": "https://amirghorbani.dev/nz-earthquakes/dashboard/",
+      "image": "https://amirghorbani.dev/nz-earthquakes/dashboard/og-image.jpg",
+      "datePublished": "2026-10-03",
+      "dateModified": "2026-10-03",
+      "inLanguage": "en",
+      "about": [
+        "Earthquakes in New Zealand",
+        "SQL",
+        "Python",
+        "SciPy",
+        "Data analysis"
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://amirghorbani.dev/#person",
+        "name": "Amir Ghorbani",
+        "url": "https://amirghorbani.dev/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Amir Ghorbani",
+          "item": "https://amirghorbani.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NZ Earthquake Analysis",
+          "item": "https://amirghorbani.dev/nz-earthquakes/dashboard/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

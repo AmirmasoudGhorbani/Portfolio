@@ -2,6 +2,7 @@ The fonts in this folder are subsets served by Google Fonts, under the SIL Open 
 
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/old-persian)
 
